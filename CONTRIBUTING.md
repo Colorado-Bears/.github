@@ -79,7 +79,7 @@ A new repository is warranted when the thing has its own reason to exist, its ow
 schedule, or a different audience. A new folder inside an existing repo covers everything
 else.
 
-Right now: [`gobears`](https://github.com/coloradobears/gobears) holds the LeagueApps MCP
+Right now: [`gobears`](https://github.com/Colorado-Bears/gobears) holds the LeagueApps MCP
 server. A second repo would make sense for, say, a public website — not for a helper script
 that only that server uses.
 

@@ -45,16 +45,24 @@ can't be revoked for one person, and there's no way to tell who used it.
 
 ## The safety nets we have
 
-You don't have to catch everything by hand:
+You don't have to catch everything by hand — but know exactly which nets exist, because one
+of the obvious ones doesn't apply to us:
 
-- **`.gitignore`** in `gobears` already blocks `*.p12`, `*.pem`, `*.pfx`, and `.env`.
-- **CI has a `guard-key-material` job** that fails the build if a key file or an inline
-  private key is ever committed.
-- **GitHub push protection** (turn it on — see [`SETUP-CHECKLIST.md`](SETUP-CHECKLIST.md))
-  blocks a push containing something that looks like a credential, before it lands.
+- **`.gitignore`** in `gobears` blocks `*.p12`, `*.pem`, `*.pfx`, and `.env` from being
+  staged in the first place.
+- **The `guard-key-material` job in CI** fails the build if a key file or an inline private
+  key is ever committed. This is our strongest automated protection.
+- **A local pre-commit hook** (see [`scripts/`](scripts)) runs the same check on your own
+  machine *before* the commit exists, which is the easiest point to fix it. Install it once
+  per repo — instructions in [`SETUP-CHECKLIST.md`](SETUP-CHECKLIST.md).
 
-These are backstops, not permission to be careless. They catch known patterns; they will not
-recognize a spreadsheet of rosters.
+**What we do *not* have: GitHub's push protection.** It's free on public repositories only;
+on private ones it's a paid add-on we haven't bought. So there is no server-side net that
+stops a credential mid-push. The CI guard catches it after the fact, on a branch, before it
+reaches `main` — good, but by then the key is in a commit and must be rotated.
+
+And all of these catch *credential patterns*. **Not one of them will recognize a spreadsheet
+of rosters.** Member data protection is entirely a matter of you not pasting it in.
 
 ## If a credential leaks
 
@@ -87,7 +95,7 @@ Same shape, different first step:
   Someone actively building needs Write. Admin is for Emma.
 - **Remove people the week they leave.** Put it on the offboarding list next to the email
   account.
-- Personal accounts should never own club assets. Repos live in the `coloradobears`
+- Personal accounts should never own club assets. Repos live in the `Colorado-Bears`
   organization, not in an individual's account — otherwise they leave with that person.
 
 ## Reporting a problem
